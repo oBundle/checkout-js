@@ -59,11 +59,7 @@ const PaymentMethodComponent: FunctionComponent<
     const { method } = props;
 
     if (method.id === PaymentMethodId.Humm || method.type === PaymentMethodProviderType.Hosted) {
-        const sentryMessage = `DataHostedPaymentMethod Hosted/Humm ${JSON.stringify({
-            gateway: method.gateway,
-            id: method.id,
-            type: method.type,
-        })}`;
+        const sentryMessage = `DataHostedPaymentMethod Hosted/Humm gateway=${method.gateway} id=${method.id} type=${method.type}`;
 
         return (
             <>
@@ -111,11 +107,7 @@ const PaymentMethodComponent: FunctionComponent<
 
         const sentryMessage = isKnownMethod
             ? ''
-            : `DataHostedCreditCardPaymentMethod ${JSON.stringify({
-                  gateway: method.gateway,
-                  id: method.id,
-                  type: method.type,
-              })}`;
+            : `DataHostedCreditCardPaymentMethod gateway=${method.gateway} id=${method.id} type=${method.type}`;
 
         return (
             <>
